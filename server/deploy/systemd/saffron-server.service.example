@@ -1,0 +1,19 @@
+[Unit]
+Description=Saffron Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saffron
+Group=saffron
+WorkingDirectory=/opt/saffron
+EnvironmentFile=/etc/saffron/owner.env
+ExecStart=/opt/saffron/bin/saffron_server foreground
+ExecStop=/opt/saffron/bin/saffron_server stop
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

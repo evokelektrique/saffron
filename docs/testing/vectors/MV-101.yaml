@@ -1,0 +1,19 @@
+id: MV-101
+kind: mesh_transport_bytes
+title: encrypted mesh chunk on owner -> forwarder -> exit
+version: 1
+
+input:
+  mesh_header_hex: "010000000000000000a1000000000000000c0103001e"
+  aad_hex: "010000000000000000a1000000000000000c0103001e"
+  mesh_nonce_hex: "86a73dd5e32862a465c7ecbd"
+  mesh_plaintext_hex: "00000011000000330102030400000000000001f500000000000568656c6c6f"
+  mesh_traffic_secret_hex: "cc47b4061d4a07c9e6bbd92f7c545f8a7d93e24c6e9c12d7ef33772d60b172d5"
+
+expected:
+  mesh_ciphertext_hex: "45b716528a44adc0d4a52f7282974f5843c3a7ed7bebc3c8a2f955091419ff"
+  mesh_tag_hex: "132723b8956b19b3ff8144e9da32438f"
+  route_validation: success
+  next_hop_role: exit
+  mesh_fragment_id: 501
+  payload_bytes_hex: "68656c6c6f"

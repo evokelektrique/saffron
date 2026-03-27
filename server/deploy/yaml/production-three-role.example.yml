@@ -1,0 +1,76 @@
+version: 1
+
+service:
+  service_id: "svc-prod-2026-01"
+  bootstrap_path: "/etc/saffron/bootstrap.json"
+  operator_state_dir: "/var/lib/saffron/operator_state"
+  metrics_snapshot_path: "/var/lib/saffron/operator_state/metrics_snapshot.json"
+
+bootstrap:
+  issuer_id: "issuer-prod-2026-01"
+  issuer_key_id: "issuer-ed25519-2026-01"
+  subject_id: "svc-prod-2026-01"
+  record_id: "bootstrap-prod-2026-01"
+  issued_at: 1771200000
+  not_before: 1771200000
+  not_after: 1802736000
+  profile_default: "P-STEADY"
+  profile_allowlist:
+    - "P-SCARCE"
+    - "P-STEADY"
+    - "P-OPPORTUNISTIC"
+  carrier_allowlist:
+    - "dns-encrypted"
+  session_recovery_allowed: true
+  allow_session_recovery: true
+  mesh_forwarding: true
+
+gateway:
+  gateway_id: "gw-owner-2026-01"
+  gateway_key_id: "gateway-seed-2026-01"
+  zone: "saffron.example.test"
+  bind_ip: "0.0.0.0"
+  port: 5300
+  fronting_mode: "dns_fronted"
+  fronting_public_udp_port: 53
+  fronting_tcp_capable: true
+
+mesh:
+  topology_generation: "topology-2026-01"
+  identity_generation: "mesh-identity-2026-01"
+
+roles:
+  owner:
+    node_name: "saffron-owner@owner.local"
+    node_id_ref: 17
+    listen_ip: "172.31.0.11"
+    listen_port: 41010
+    identity_key_id: "mesh-owner-2026-01"
+
+  forwarder:
+    node_name: "saffron-forwarder@forwarder.local"
+    node_id_ref: 34
+    listen_ip: "172.31.0.22"
+    listen_port: 41010
+    identity_key_id: "mesh-forwarder-2026-01"
+
+  exit:
+    node_name: "saffron-exit@exit.local"
+    node_id_ref: 51
+    listen_ip: "172.31.0.33"
+    listen_port: 41010
+    identity_key_id: "mesh-exit-2026-01"
+    exit_policy:
+      allowed_host_suffixes:
+        - "example.com"
+        - "example.org"
+      allowed_ports:
+        - 80
+        - 443
+      allowed_schemes:
+        - "http"
+        - "https"
+      allow_literal_ips: false
+      denied_cidrs:
+        - "127.0.0.0/8"
+        - "10.0.0.0/8"

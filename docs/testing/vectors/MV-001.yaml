@@ -1,0 +1,41 @@
+id: MV-001
+kind: mesh_transport
+title: mesh chunk forward success on owner -> forwarder -> exit
+version: 1
+
+input:
+  route:
+    route_id_hex: "00000000000000a1"
+    owner_gateway_id_ref_hex: "00000011"
+    forwarder_gateway_id_ref_hex: "00000022"
+    exit_gateway_id_ref_hex: "00000033"
+    hop_sequence:
+      - owner
+      - forwarder
+      - exit
+  mesh_chunk:
+    mesh_version: 1
+    mesh_flags_hex: "00"
+    route_id_hex: "00000000000000a1"
+    mesh_sequence: 12
+    hop_index: 1
+    hop_count: 3
+    mesh_body_length: 30
+    body:
+      owner_gateway_id_ref_hex: "00000011"
+      exit_gateway_id_ref_hex: "00000033"
+      client_session_ref_hex: "01020304"
+      mesh_fragment_id: 501
+      mesh_fragment_offset: 0
+      mesh_fragment_length: 5
+      payload_bytes_hex: "68656c6c6f"
+
+expected:
+  forwarder_action: accept_and_forward
+  next_hop_role: exit
+  route_validation: success
+  session_authority_change: none
+  exit_reassembly:
+    mesh_fragment_id: 501
+    payload_bytes_hex: "68656c6c6f"
+  owner_state_effect: no_change_until_ack

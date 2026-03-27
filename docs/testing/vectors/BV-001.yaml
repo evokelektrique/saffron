@@ -1,0 +1,60 @@
+id: BV-001
+kind: bootstrap_data
+title: valid canonical bootstrap data
+version: 1
+
+input:
+  envelope:
+    record_version: 1
+    record_id: "bootstrap-2026-03-a"
+    issued_at: 1774310400
+    not_before: 1774310400
+    not_after: 1776902400
+    bootstrap_issuer_id: "saffron-operator-a"
+    subject_id: "saffron-main"
+  payload:
+    service_id: "main-network"
+    trusted_keys:
+      - key_id: "gw-root-01"
+        algorithm_id: "ed25519"
+        public_key_hex: "1111111111111111111111111111111111111111111111111111111111111111"
+    gateway_list:
+      - gateway_id: "gw-a"
+        service_id: "main-network"
+        path_family_set: ["dns-ingress"]
+        priority_class: 10
+        validity_hint: "current"
+    profile_default: "P-STEADY"
+    profile_allowlist: ["P-SCARCE", "P-STEADY", "P-OPPORTUNISTIC"]
+    network_rules:
+      carrier_allowlist: ["web-encrypted", "dns-encrypted", "dns-plain-emergency"]
+      session_recovery_allowed: true
+      max_attempts: 1
+    feature_flags:
+      multipath_dns_ingress: true
+      mesh_forwarding: true
+  signatures:
+    - signer_id: "saffron-operator-a"
+      algorithm_id: "ed25519"
+      key_id: "issuer-01"
+      signature_value_hex: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+expected:
+  parse_result: success
+  canonicalization: success
+  signature_verification: success
+  validity_state: valid
+  activation_eligibility: true
+  selected_service_id: "main-network"
+  canonical_payload_key_order:
+    - bootstrap_notes
+    - network_rules
+    - gateway_list
+    - gateway_priority_list
+    - path_diversity_hints
+    - feature_flags
+    - profile_allowlist
+    - profile_default
+    - replacement_hint
+    - service_id
+    - trusted_keys

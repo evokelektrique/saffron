@@ -1,0 +1,7 @@
+_build
+deps
+doc
+test
+.elixir_ls
+.formatter.exs
+.git

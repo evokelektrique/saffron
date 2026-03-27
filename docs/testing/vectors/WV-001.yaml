@@ -1,0 +1,41 @@
+id: WV-001
+kind: wire_format
+title: client-facing data envelope parse success
+version: 1
+
+input:
+  header_fields:
+    version: 1
+    message_class: data
+    header_flags:
+      more_fragments_hint: false
+      ack_present_hint: true
+      control_urgent_hint: false
+    session_ref_hex: "01020304"
+    epoch_ref: 1
+    sequence_ref: 9
+  visible_header_hex: "010200020102030400010000000000000009"
+  protected_body:
+    body_flags_hex: "0001"
+    stream_id: 7
+    body_length: 31
+    fragment_id: 1001
+    fragment_offset: 0
+    fragment_length: 5
+    ack_range_count: 1
+    ack_ranges:
+      - range_start_delta: 0
+        range_length: 1
+    payload_bytes_hex: "68656c6c6f"
+
+expected:
+  parse_result: success
+  visible_header_length: 18
+  message_class: data
+  session_ref_hex: "01020304"
+  epoch_ref: 1
+  sequence_ref: 9
+  stream_id: 7
+  fragment_id: 1001
+  payload_bytes_hex: "68656c6c6f"
+  acknowledgement_present: true

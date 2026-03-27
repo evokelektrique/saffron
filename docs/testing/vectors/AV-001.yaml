@@ -1,0 +1,66 @@
+id: AV-001
+kind: authenticated_establishment
+title: authenticated establishment success
+version: 1
+
+input:
+  suite:
+    identity_key_profile: "ed25519"
+    handshake_profile: "x25519"
+    hash_kdf_profile: "hkdf-sha-256"
+    aead_profile: "aes-256-gcm"
+    session_recovery_profile: "hkdf-sha-256"
+  client:
+    client_key_id: "client-01"
+    client_public_key_hex: "2222222222222222222222222222222222222222222222222222222222222222"
+    authorization:
+      authorization_id: "auth-0001"
+      service_id: "main-network"
+      issuer_key_id: "issuer-01"
+      not_before: 1774310400
+      not_after: 1776902400
+      access_class: standard
+      feature_flags: 0
+      revocation_handle: "rev-0001"
+  gateway:
+    gateway_key_id: "gw-01"
+    gateway_id: "gw-a"
+    gateway_public_key_hex: "3333333333333333333333333333333333333333333333333333333333333333"
+  transcript:
+    client_hello:
+      version: 1
+      requested_suite_id: 1
+      client_ephemeral_public_key_hex: "4444444444444444444444444444444444444444444444444444444444444444"
+      authorization_encoding_type: 1
+      transcript_binding_nonce_hex: "55555555555555555555555555555555"
+    gateway_hello:
+      version: 1
+      selected_suite_id: 1
+      gateway_ephemeral_public_key_hex: "6666666666666666666666666666666666666666666666666666666666666666"
+      gateway_status: accepted
+    client_finish:
+      version: 1
+      client_confirm_hex: "77777777777777777777777777777777"
+    gateway_finish:
+      version: 1
+      initial_epoch_ref: 1
+      recovery_mode: enabled
+
+expected:
+  state_transition:
+    client: "authenticating -> active"
+    gateway: "pending_auth -> active"
+  authorization_check: success
+  gateway_identity_check: success
+  suite_selection: 1
+  initial_epoch_ref: 1
+  session_recovery_allowed: true
+  derived_secrets:
+    - handshake_secret
+    - handshake_confirm_secret
+    - traffic_secret_c2g
+    - traffic_secret_g2c
+    - nonce_base_c2g
+    - nonce_base_g2c
+    - session_recovery_secret
+    - exporter_secret

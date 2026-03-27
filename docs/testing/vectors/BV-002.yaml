@@ -1,0 +1,38 @@
+id: BV-002
+kind: bootstrap_data
+title: invalid bootstrap data with canonicalization failure
+version: 1
+
+input:
+  failure_mode: non_canonical_payload_shape
+  payload:
+    service_id: "main-network"
+    trusted_keys:
+      - key_id: "gw-root-01"
+        algorithm_id: "ed25519"
+        public_key_hex: "1111111111111111111111111111111111111111111111111111111111111111"
+    gateway_list:
+      - gateway_id: "gw-a"
+        service_id: "main-network"
+        path_family_set: ["dns-ingress"]
+        priority_class: 10
+        validity_hint: "current"
+    profile_default: "P-STEADY"
+    profile_allowlist: ["P-STEADY", "P-SCARCE", "P-STEADY"]
+    network_rules:
+      duplicate_semantics_present: true
+      carrier_allowlist: ["dns-encrypted", "web-encrypted"]
+    feature_flags:
+      multipath_dns_ingress: true
+  signatures:
+    - signer_id: "saffron-operator-a"
+      algorithm_id: "ed25519"
+      key_id: "issuer-01"
+      signature_value_hex: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+expected:
+  parse_result: success
+  canonicalization: reject
+  rejection_stage: canonicalization
+  rejection_reason: duplicate_or_non_canonical_set_like_array
+  activation_eligibility: false

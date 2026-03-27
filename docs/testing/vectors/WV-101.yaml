@@ -1,0 +1,23 @@
+id: WV-101
+kind: wire_format_bytes
+title: encrypted client-facing data envelope
+version: 1
+
+input:
+  visible_header_hex: "010200020102030400010000000000000009"
+  aad_hex: "010200020102030400010000000000000009"
+  nonce_hex: "54e3ecf2388e3dd47af9c256"
+  protected_plaintext_hex: "000100000007001f00000000000003e90000000000050100000000000168656c6c6f"
+  traffic_secret_c2g_hex: "28622aaa6eb3aeae72954884c661ca687dca56ffe50ee547a0fa5533620fc114"
+
+expected:
+  ciphertext_hex: "43c391b0051231a20b3ec45a07cd433249fa144c99644edd15f221b06376af227d81"
+  tag_hex: "3f994ea7f15de1f299473a6e697020bb"
+  parse_result: success
+  message_class: data
+  session_ref_hex: "01020304"
+  epoch_ref: 1
+  sequence_ref: 9
+  stream_id: 7
+  fragment_id: 1001
+  payload_bytes_hex: "68656c6c6f"
